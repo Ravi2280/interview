@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Excel Interview Test - Ashok Leyland</title>
+
+<style>
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
+.container{
+    max-width:900px;
+    margin:auto;
+    background:#fff;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,.2);
+}
+h1{
+    text-align:center;
+    color:#003366;
+}
+.info{
+    background:#eef5ff;
+    padding:15px;
+    border-left:5px solid #003366;
+    margin-bottom:20px;
+}
+.question{
+    margin-bottom:20px;
+    padding:15px;
+    background:#fafafa;
+    border-radius:8px;
+    border:1px solid #ddd;
+}
+.question h3{
+    margin-top:0;
+    color:#004080;
+}
+label{
+    display:block;
+    padding:5px;
+    cursor:pointer;
+}
+button{
+    background:#003366;
+    color:#fff;
+    border:none;
+    padding:14px 30px;
+    font-size:16px;
+    border-radius:5px;
+    cursor:pointer;
+}
+button:hover{
+    background:#0055aa;
+}
+#message{
+    display:none;
+    margin-top:30px;
+    background:#dff0d8;
+    color:#155724;
+    border:1px solid #c3e6cb;
+    padding:20px;
+    border-radius:8px;
+    font-size:18px;
+    text-align:center;
+}
+.footer{
+    text-align:center;
+    margin-top:20px;
+    color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Microsoft Excel Interview Test</h1>
+
+<div class="info">
+<b>Company:</b> Ashok Leyland<br>
+<b>Department:</b> Plant Operations<br>
+<b>Position:</b> Data Management Executive<br>
+<b>Employee:</b> Nitish Sharma<br><br>
+
+<b>Instructions</b>
+<ul>
+<li>Total Questions: 20</li>
+<li>Each question has only one correct answer.</li>
+<li>Answer all questions before submitting.</li>
+<li>After submission, your responses will be recorded.</li>
+<li><b>Results will be shared after 24 hours.</b></li>
+</ul>
+</div>
+
+<form id="quizForm"></form>
+
+<div style="text-align:center;">
+<button onclick="submitQuiz()">Submit Answers</button>
+</div>
+
+<div id="message">
+<h2>✅ Test Submitted Successfully</h2>
+
+<p>Thank you <b>Nitish Sharma</b>.</p>
+
+<p>Your responses have been submitted successfully.</p>
+
+<h3>Please wait for 24 hours.</h3>
+
+<p>Your result will be reviewed and shared after evaluation.</p>
+
+</div>
+
+<div class="footer">
+Ashok Leyland | Excel Assessment Test
+</div>
+
+</div>
+
+<script>
+
+const questions=[
+
+{
+q:"1. Which key is used to edit the active cell?",
+o:["F2","F5","F7","Ctrl+E"]
+},
+{
+q:"2. Which formula adds values?",
+o:["=SUM()","=ADD()","=TOTAL()","=PLUS()"]
+},
+{
+q:"3. Which function counts numeric cells?",
+o:["COUNT","COUNTA","COUNTIF","SUM"]
+},
+{
+q:"4. Shortcut to save workbook?",
+o:["Ctrl+S","Ctrl+P","Ctrl+A","Ctrl+F"]
+},
+{
+q:"5. Which feature removes duplicate rows?",
+o:["Remove Duplicates","Sort","Filter","Flash Fill"]
+},
+{
+q:"6. Which function looks up data vertically?",
+o:["VLOOKUP","HLOOKUP","INDEX","MATCH"]
+},
+{
+q:"7. Which chart compares categories?",
+o:["Column Chart","Pie Chart","Radar","Surface"]
+},
+{
+q:"8. Which feature summarizes large data?",
+o:["Pivot Table","Merge","Comments","Freeze Pane"]
+},
+{
+q:"9. Freeze top row is available under?",
+o:["View","Home","Insert","Data"]
+},
+{
+q:"10. Which shortcut copies selected cells?",
+o:["Ctrl+C","Ctrl+X","Ctrl+Z","Ctrl+L"]
+},
+{
+q:"11. Which function returns average?",
+o:["AVERAGE","MEAN","AVG","MID"]
+},
+{
+q:"12. Conditional Formatting is used for?",
+o:["Highlighting data","Printing","Saving","Deleting"]
+},
+{
+q:"13. Which function joins text?",
+o:["CONCAT","LEFT","RIGHT","LEN"]
+},
+{
+q:"14. Flash Fill shortcut?",
+o:["Ctrl+E","Ctrl+R","Ctrl+Shift","Alt+E"]
+},
+{
+q:"15. Which key inserts current date?",
+o:["Ctrl+;","Ctrl+D","Ctrl+Shift+T","Alt+D"]
+},
+{
+q:"16. Which feature filters records?",
+o:["Filter","Sort","Split","Group"]
+},
+{
+q:"17. Which function finds highest value?",
+o:["MAX","HIGH","TOP","LARGEVALUE"]
+},
+{
+q:"18. Which function finds lowest value?",
+o:["MIN","LOW","BOTTOM","SMALLVALUE"]
+},
+{
+q:"19. Which shortcut opens Find dialog?",
+o:["Ctrl+F","Ctrl+H","Ctrl+G","Ctrl+L"]
+},
+{
+q:"20. Excel files usually have extension?",
+o:[".xlsx",".docx",".pptx",".txt"]
+}
+
+];
+
+const form=document.getElementById("quizForm");
+
+questions.forEach((item,index)=>{
+
+let html=`<div class="question">
+<h3>${item.q}</h3>`;
+
+item.o.forEach((opt,i)=>{
+
+html+=`
+<label>
+<input type="radio" name="q${index}" value="${opt}">
+${opt}
+</label>`;
+
+});
+
+html+="</div>";
+
+form.innerHTML+=html;
+
+});
+
+function submitQuiz(){
+
+for(let i=0;i<questions.length;i++){
+
+let checked=document.querySelector(`input[name="q${i}"]:checked`);
+
+if(!checked){
+
+alert("Please answer Question "+(i+1));
+
+return;
+
+}
+
+}
+
+const answers={};
+
+for(let i=0;i<questions.length;i++){
+
+answers["Question "+(i+1)]=document.querySelector(`input[name="q${i}"]:checked`).value;
+
+}
+
+console.log("Submitted Answers:",answers);
+
+document.getElementById("quizForm").style.display="none";
+
+document.querySelector("button").style.display="none";
+
+document.getElementById("message").style.display="block";
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
+
+}
+
+</script>
+
+</body>
+</html>
